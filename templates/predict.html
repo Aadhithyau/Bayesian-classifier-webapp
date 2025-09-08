@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">3) Predict</h5>
+    <form method="post" action="{{ url_for('predict') }}" class="row g-3">
+      {% for f in features %}
+      <div class="col-md-3">
+        <label class="form-label">{{ f }}</label>
+        <select name="{{ f }}" class="form-select" required>
+          {% for val in categories[f] %}
+          <option value="{{ val }}" {% if selection and selection[f]==val %}selected{% endif %}>{{ val }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+      <div class="col-12">
+        <button class="btn btn-success" type="submit">Predict</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if pred is not none %}
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="card-title">Result</h5>
+    <p class="mb-1"><strong>Prediction:</strong> {{ pred }}</p>
+    <p class="mb-0"><strong>Posterior probabilities:</strong></p>
+    <ul class="mb-0">
+      {% for k, v in proba.items() %}
+      <li>{{ k }}: {{ "%.4f"|format(v) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

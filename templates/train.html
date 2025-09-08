@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Model Trained ✅</h5>
+    <ul class="mb-3">
+      <li><strong>Target:</strong> {{ target }}</li>
+      <li><strong>Features:</strong> {{ features|join(', ') }}</li>
+      <li><strong>Classes:</strong> {{ classes|join(', ') }}</li>
+      <li><strong>Class counts:</strong>
+        {% for k, v in class_counts.items() %}
+          <span class="badge text-bg-secondary">{{ k }}: {{ v }}</span>
+        {% endfor %}
+      </li>
+    </ul>
+    <a class="btn btn-primary" href="{{ url_for('predict') }}">Go to Predict →</a>
+  </div>
+</div>
+
+{% endblock %}
